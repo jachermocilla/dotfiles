@@ -1,0 +1,40 @@
+% Clean, readable lecture theme for pandoc -t beamer (included with -H).
+\usetheme{default}
+% Default font: Liberation Sans (falls back to Arial / Arimo, which have the same
+% metrics, if it is not installed; Helvetica under pdflatex).
+\usepackage{iftex}
+\ifXeTeX\def\usefontspec{1}\fi
+\ifLuaTeX\def\usefontspec{1}\fi
+\ifdefined\usefontspec
+  \usepackage{fontspec}
+  \IfFontExistsTF{Liberation Sans}{\def\deckfont{Liberation Sans}}{%
+    \IfFontExistsTF{Arial}{\def\deckfont{Arial}}{\def\deckfont{Arimo}}}
+  \setsansfont{\deckfont}
+  \setmainfont{\deckfont}
+\else
+  \usepackage[scaled]{helvet}
+\fi
+\usefonttheme{professionalfonts}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{caption}{\raggedright\footnotesize\insertcaption\par}
+\setbeamertemplate{itemize items}[circle]
+% colour-blind-safe accent (Okabe–Ito blue) on near-black text
+\definecolor{accent}{HTML}{0072B2}
+\definecolor{ink}{HTML}{222222}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{frametitle}{fg=accent}
+\setbeamercolor{title}{fg=accent}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{alerted text}{fg=accent}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+% keep figures inside the frame
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.72\textheight 0.72\textheight\else\Gin@nat@height\fi}
+\makeatother
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% section divider slides act as advance organisers
+\AtBeginSection[]{\begin{frame}\vfill\centering{\usebeamerfont{title}\usebeamercolor[fg]{title}\insertsectionhead}\par\vfill\end{frame}}
